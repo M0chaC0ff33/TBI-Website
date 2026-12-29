@@ -198,7 +198,7 @@ characters.forEach(name => {
   card.className = "character";
 
   const img = document.createElement("img");
-  img.src = imageName(name);
+ img.src = encodeURI(imageName(name));
   img.alt = name;
   img.onerror = () => {
     img.alt = "Image not found: " + imageName(name);
