@@ -185,8 +185,10 @@ const characters = [
 ];
 
 function imageName(name) {
-  if (name === "Microwave") return "microwave image.png";
-  return name.toLowerCase() + " intro.png";
+  if (name === "Microwave")
+    return "TBI%20Drawings/microwave%20image.png";
+
+  return "TBI%20Drawings/" + name.toLowerCase() + "%20intro.png";
 }
 
 const characterList = document.getElementById("characterList");
