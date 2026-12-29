@@ -4,104 +4,270 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Battle Island - TBI</title>
+<title>The Battle Island - Official Website</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   font-family: Arial, sans-serif;
   color: #17345c;
-  background: linear-gradient(#55baff, #d5f2ff);
+  background: linear-gradient(#58b8ff, #c9edff);
   min-height: 100vh;
 }
+
 header {
   text-align: center;
   padding: 35px 15px;
-  background: #269ce9;
+  background: linear-gradient(#1689e8, #69c5ff);
   color: white;
   border-bottom: 5px solid white;
 }
-header h1 { font-size: 42px; margin: 5px; }
+
+header h1 {
+  font-size: 42px;
+  margin: 10px;
+  text-shadow: 3px 3px #2466a5;
+}
+
+header p {
+  font-size: 18px;
+}
+
 nav {
-  background: #1679c7;
-  padding: 13px;
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px;
+  background: #ffffffdd;
   position: sticky;
   top: 0;
-  z-index: 5;
+  z-index: 10;
 }
-nav button {
-  background: white;
-  color: #1769a8;
-  border: 0;
-  padding: 10px 14px;
-  margin: 4px;
-  border-radius: 8px;
+
+button {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  background: #1689e8;
+  color: white;
   font-weight: bold;
   cursor: pointer;
+  transition: 0.2s;
 }
-section { display: none; padding: 25px 15px; text-align: center; }
-section.active { display: block; }
-h2 { color: #075b9d; }
-.characters {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 18px;
-  max-width: 1000px;
+
+button:hover {
+  background: #075da8;
+  transform: scale(1.05);
+}
+
+section {
+  display: none;
+  padding: 25px 15px;
+  max-width: 1100px;
+  margin: auto;
+  min-height: 60vh;
+}
+
+section.active {
+  display: block;
+}
+
+h2 {
+  text-align: center;
+  color: #075da8;
+  font-size: 30px;
+}
+
+.panel {
+  background: #ffffffed;
+  border: 3px solid white;
+  border-radius: 18px;
+  padding: 22px;
   margin: 20px auto;
+  max-width: 850px;
+  box-shadow: 0 5px 15px #2675a544;
+  text-align: center;
 }
+
+.big-button {
+  font-size: 18px;
+  padding: 16px 25px;
+  margin: 10px;
+}
+
+#characterList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 15px;
+  max-height: 650px;
+  overflow-y: auto;
+  padding: 15px;
+  background: #ffffff88;
+  border-radius: 15px;
+}
+
 .character {
   background: white;
-  border: 3px solid #8bd4ff;
+  border: 3px solid #7bcaff;
   border-radius: 15px;
   padding: 12px;
+  text-align: center;
   cursor: pointer;
-  transition: transform .2s;
+  transition: 0.2s;
 }
-.character:hover { transform: translateY(-5px); }
+
+.character:hover {
+  transform: translateY(-7px) rotate(-2deg);
+  box-shadow: 0 5px 12px #2875aa55;
+}
+
 .character img {
   width: 100%;
-  height: 145px;
+  height: 125px;
   object-fit: contain;
 }
-.character h3 { margin: 8px 0 2px; }
-.panel {
-  background: white;
-  max-width: 750px;
-  margin: 20px auto;
-  padding: 22px;
-  border-radius: 16px;
-  box-shadow: 0 4px 12px #2679aa44;
+
+.character h3 {
+  margin-bottom: 5px;
 }
-.panel img {
-  max-width: 230px;
+
+#profile {
+  display: none;
+}
+
+#profileImage {
+  max-width: 250px;
   max-height: 250px;
   object-fit: contain;
 }
-.big-button {
-  background: #1679c7;
-  color: white;
-  border: 0;
-  border-radius: 10px;
-  padding: 12px 20px;
-  cursor: pointer;
-  margin: 8px;
+
+.video-container {
+  width: 100%;
+  max-width: 750px;
+  margin: auto;
 }
-#secret { background: #172033; color: white; }
-#secret h2 { color: #a9d9ff; }
+
+.video-container iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border: 0;
+  border-radius: 12px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.gallery img {
+  width: 100%;
+  border-radius: 12px;
+  background: white;
+  padding: 8px;
+}
+
+.cloud {
+  position: fixed;
+  font-size: 55px;
+  opacity: 0.5;
+  pointer-events: none;
+  animation: floatCloud 18s linear infinite;
+  z-index: -1;
+}
+
+.cloud.one {
+  top: 15%;
+  left: -100px;
+}
+
+.cloud.two {
+  top: 65%;
+  left: -150px;
+  animation-delay: 8s;
+}
+
+@keyframes floatCloud {
+  from { transform: translateX(0); }
+  to { transform: translateX(120vw); }
+}
+
 footer {
+  background: #075da8;
+  color: white;
   text-align: center;
   padding: 25px;
-  color: #174d78;
+  margin-top: 40px;
+}
+
+#tvIntro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #70caff;
+  font-size: 28px;
+  text-align: center;
+  animation: tvOff 2.5s forwards;
+}
+
+#tvIntro p {
+  animation: flicker 0.2s infinite alternate;
+}
+
+@keyframes flicker {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+@keyframes tvOff {
+  0%, 65% { opacity: 1; }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.secret-text {
+  color: #075da8;
+  font-size: 20px;
+}
+
+@media(max-width: 600px) {
+  header h1 {
+    font-size: 30px;
+  }
+
+  nav button {
+    padding: 10px;
+  }
 }
 </style>
 </head>
+
 <body>
 
+<div id="tvIntro">
+  <p>▶ THE BATTLE ISLAND<br>POWERING ON...</p>
+</div>
+
+<div class="cloud one">☁️</div>
+<div class="cloud two">☁️</div>
+
 <header>
-  <h1>🏝️ THE BATTLE ISLAND</h1>
-  <p>Welcome to TBI!</p>
-  <p>17 contestants. One island. Who will win?</p>
+  <h1>THE BATTLE ISLAND</h1>
+  <p>Welcome to the official TBI website!</p>
+  <p>Hosted by 52</p>
 </header>
 
 <nav>
@@ -113,91 +279,177 @@ footer {
   <button onclick="showPage('secret')">???</button>
 </nav>
 
+<!-- HOME -->
 <section id="home" class="active">
   <div class="panel">
     <h2>Welcome to The Battle Island!</h2>
     <p>Meet the contestants, watch episodes, and explore the island!</p>
-    <button class="big-button" onclick="showPage('contestants')">MEET THE CONTESTANTS</button>
-    <button class="big-button" onclick="showPage('episodes')">WATCH EPISODES</button>
+
+    <button class="big-button" onclick="showPage('contestants')">
+      MEET THE CONTESTANTS
+    </button>
+
+    <button class="big-button" onclick="showPage('episodes')">
+      WATCH EPISODES
+    </button>
+  </div>
+
+  <div class="panel">
+    <h2>🏝️ About TBI</h2>
+    <p>
+      Welcome to The Battle Island, where contestants compete
+      in challenges and try to win!
+    </p>
+    <p>Stay tuned for new episodes and updates!</p>
+  </div>
+
+  <div class="panel">
+    <h2>📺 Meet Your Host</h2>
+    <h3>52</h3>
+    <p>The host of The Battle Island!</p>
   </div>
 </section>
 
+<!-- CONTESTANTS -->
 <section id="contestants">
   <h2>Meet the Contestants!</h2>
-  <p>Click a character to learn more about them.</p>
-  <div class="characters" id="characterList"></div>
-  <div class="panel" id="profile" style="display:none">
+  <p style="text-align:center">Click a character to see their profile.</p>
+
+  <div id="characterList"></div>
+
+  <div class="panel" id="profile">
     <h2 id="profileName"></h2>
-    <img id="profileImage" alt="Character">
+    <img id="profileImage" alt="Character drawing">
     <p id="profileDescription"></p>
-    <button class="big-button" onclick="closeProfile()">CLOSE</button>
+    <button onclick="closeProfile()">CLOSE PROFILE</button>
   </div>
 </section>
 
-
+<!-- EPISODES -->
 <section id="episodes">
-  <h2>TBI Episodes</h2>
+  <h2>📺 TBI Episodes</h2>
 
   <div class="panel">
     <h3>Episode 1</h3>
     <p>The Battle Island - Episode 1</p>
 
-    <iframe
-      width="100%"
-      height="315"
-      src="https://www.youtube.com/embed/igflAn6zrtE"
-      title="TBI Episode 1"
-      frameborder="0"
-      allowfullscreen>
-    </iframe>
+    <div class="video-container">
+      <iframe
+        src="https://www.youtube.com/embed/uw_RaXYgAK0"
+        title="The Battle Island Episode 1"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Episode 1 (Redone)</h3>
+    <p>Currently in production!</p>
+    <p>Coming soon...</p>
+  </div>
+
+  <div class="panel">
+    <h3>Episode 2</h3>
+    <p>Coming soon!</p>
   </div>
 </section>
 
-
+<!-- FAN ART -->
 <section id="fanart">
-  <h2>Fan Art Gallery</h2>
+  <h2>🎨 Fan Art Gallery</h2>
+
   <div class="panel">
-    <p>Have you made TBI fan art?</p>
-    <p>Fan art gallery coming soon!</p>
+    <p>Welcome to the TBI fan art gallery!</p>
+    <p>Fan art will be displayed here.</p>
+    <p>Check back for artwork from the community!</p>
+  </div>
+
+  <div class="gallery">
+    <div class="panel">
+      <h3>Fan Art Slot 1</h3>
+      <p>Artwork coming soon!</p>
+    </div>
+
+    <div class="panel">
+      <h3>Fan Art Slot 2</h3>
+      <p>Artwork coming soon!</p>
+    </div>
+
+    <div class="panel">
+      <h3>Fan Art Slot 3</h3>
+      <p>Artwork coming soon!</p>
+    </div>
   </div>
 </section>
 
+<!-- BEHIND THE SCENES -->
 <section id="behind">
-  <h2>Behind the Scenes</h2>
+  <h2>🎬 Behind the Scenes</h2>
+
   <div class="panel">
-    <p>Take a look behind the making of TBI!</p>
-    <p>Drawings, animation, and other fun stuff will go here.</p>
+    <h3>Making TBI</h3>
+    <p>
+      This is where you can see animation progress,
+      drawings, bloopers, and other behind-the-scenes content!
+    </p>
+  </div>
+
+  <div class="panel">
+    <h3>Episode 1 Redone</h3>
+    <p>Currently being worked on!</p>
   </div>
 </section>
 
+<!-- SECRET PAGE -->
 <section id="secret">
-  <h2>???</h2>
-  <div class="panel" style="background:#26344b;color:white">
-    <h3>You've found something...</h3>
-    <p>There might be more to this island than meets the eye.</p>
-    <p>Keep looking.</p>
+  <h2>🔒 Secret Page</h2>
+
+  <div class="panel">
+    <p class="secret-text">You found a mysterious page...</p>
+    <p>There might be more to this island than you think.</p>
+    <p>Keep looking. 👀</p>
   </div>
 </section>
 
 <footer>
-  <p>THE BATTLE ISLAND • TBI</p>
-  <button class="big-button" onclick="toggleSound()">🔊 Sound On/Off</button>
+  <p>The Battle Island © 2026</p>
+  <p>Made by the creator of TBI!</p>
+  <button onclick="toggleSound()">🔊 TOGGLE SOUND</button>
 </footer>
 
 <script>
 const characters = [
-  "Cup", "Couch", "Microphone", "Ball", "Fridge",
-  "Microwave", "Book", "Marshmallow", "Door", "Doormat",
-  "Lighter", "Trash Can", "Can", "Monitor", "Mini Cup",
-  "Robot", "Rice Bowl"
+  "Cup",
+  "Couch",
+  "Microphone",
+  "Ball",
+  "Fridge",
+  "Microwave",
+  "Book",
+  "Marshmallow",
+  "Door",
+  "Doormat",
+  "Lighter",
+  "Trash Can",
+  "Can",
+  "Monitor",
+  "Mini Cup",
+  "Robot",
+  "Rice Bowl"
 ];
 
 function imageName(name) {
   if (name === "Microwave") return "microwave image.png";
   if (name === "Trash Can") return "trashcan intro.png";
+
   return name.toLowerCase() + " intro.png";
 }
 
+const descriptions = {
+  "Cup": "Likes: Outer space. Dislikes: Loudness. Personality: A bit angry, but nice."
+};
 
 const characterList = document.getElementById("characterList");
 
@@ -206,8 +458,9 @@ characters.forEach(name => {
   card.className = "character";
 
   const img = document.createElement("img");
- img.src = encodeURI(imageName(name));
+  img.src = encodeURI(imageName(name));
   img.alt = name;
+
   img.onerror = () => {
     img.alt = "Image not found: " + imageName(name);
   };
@@ -217,6 +470,7 @@ characters.forEach(name => {
 
   card.appendChild(img);
   card.appendChild(title);
+
   card.onclick = () => openProfile(name);
 
   characterList.appendChild(card);
@@ -224,17 +478,18 @@ characters.forEach(name => {
 
 function openProfile(name) {
   document.getElementById("profile").style.display = "block";
+
   document.getElementById("profileName").textContent = name;
-  document.getElementById("profileImage").src = imageName(name);
 
-  let description = "More information about " + name + " coming soon!";
+  document.getElementById("profileImage").src =
+    encodeURI(imageName(name));
 
-  if (name === "Cup") {
-    description = "Likes: Outer space. Dislikes: Loudness. Personality: Normally a bit angry, but nice.";
-  }
+  document.getElementById("profileDescription").textContent =
+    descriptions[name] || "More information about " + name + " coming soon!";
 
-  document.getElementById("profileDescription").textContent = description;
-  document.getElementById("profile").scrollIntoView({behavior:"smooth"});
+  document.getElementById("profile").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
 function closeProfile() {
@@ -245,25 +500,40 @@ function showPage(page) {
   document.querySelectorAll("section").forEach(section => {
     section.classList.remove("active");
   });
+
   document.getElementById(page).classList.add("active");
-  window.scrollTo(0, 0);
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
 let soundOn = true;
+
 function toggleSound() {
   soundOn = !soundOn;
+
   if (soundOn) {
-    const audio = new AudioContext();
-    const oscillator = audio.createOscillator();
-    const gain = audio.createGain();
-    oscillator.connect(gain);
-    gain.connect(audio.destination);
-    oscillator.frequency.value = 600;
-    gain.gain.value = 0.08;
-    oscillator.start();
-    oscillator.stop(audio.currentTime + 0.15);
+    try {
+      const audio = new AudioContext();
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+
+      oscillator.connect(gain);
+      gain.connect(audio.destination);
+
+      oscillator.frequency.value = 600;
+      gain.gain.value = 0.08;
+
+      oscillator.start();
+      oscillator.stop(audio.currentTime + 0.15);
+    } catch (error) {
+      console.log("Sound is unavailable.");
+    }
   }
 }
 </script>
+
 </body>
 </html>
