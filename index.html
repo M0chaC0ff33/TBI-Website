@@ -186,7 +186,7 @@ const characters = [
 
 function imageName(name) {
   if (name === "Microwave") return "microwave image.png";
-  return name + " intro.png";
+  return name.toLowerCase() + " intro.png";
 }
 
 const characterList = document.getElementById("characterList");
