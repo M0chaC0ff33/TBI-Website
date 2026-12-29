@@ -4,536 +4,156 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Battle Island - Official Website</title>
-
+<title>The Battle Island | TBI</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  color: #17345c;
-  background: linear-gradient(#58b8ff, #c9edff);
-  min-height: 100vh;
-}
-
-header {
-  text-align: center;
-  padding: 35px 15px;
-  background: linear-gradient(#1689e8, #69c5ff);
-  color: white;
-  border-bottom: 5px solid white;
-}
-
-header h1 {
-  font-size: 42px;
-  margin: 10px;
-  text-shadow: 3px 3px #2466a5;
-}
-
-header p {
-  font-size: 18px;
-}
-
-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 15px;
-  background: #ffffffdd;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-}
-
-button {
-  border: none;
-  border-radius: 12px;
-  padding: 12px 18px;
-  background: #1689e8;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-button:hover {
-  background: #075da8;
-  transform: scale(1.05);
-}
-
-section {
-  display: none;
-  padding: 25px 15px;
-  max-width: 1100px;
-  margin: auto;
-  min-height: 60vh;
-}
-
-section.active {
-  display: block;
-}
-
-h2 {
-  text-align: center;
-  color: #075da8;
-  font-size: 30px;
-}
-
-.panel {
-  background: #ffffffed;
-  border: 3px solid white;
-  border-radius: 18px;
-  padding: 22px;
-  margin: 20px auto;
-  max-width: 850px;
-  box-shadow: 0 5px 15px #2675a544;
-  text-align: center;
-}
-
-.big-button {
-  font-size: 18px;
-  padding: 16px 25px;
-  margin: 10px;
-}
-
-#characterList {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-  gap: 15px;
-  max-height: 650px;
-  overflow-y: auto;
-  padding: 15px;
-  background: #ffffff88;
-  border-radius: 15px;
-}
-
-.character {
-  background: white;
-  border: 3px solid #7bcaff;
-  border-radius: 15px;
-  padding: 12px;
-  text-align: center;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.character:hover {
-  transform: translateY(-7px) rotate(-2deg);
-  box-shadow: 0 5px 12px #2875aa55;
-}
-
-.character img {
-  width: 100%;
-  height: 125px;
-  object-fit: contain;
-}
-
-.character h3 {
-  margin-bottom: 5px;
-}
-
-#profile {
-  display: none;
-}
-
-#profileImage {
-  max-width: 250px;
-  max-height: 250px;
-  object-fit: contain;
-}
-
-.video-container {
-  width: 100%;
-  max-width: 750px;
-  margin: auto;
-}
-
-.video-container iframe {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  height: auto;
-  border: 0;
-  border-radius: 12px;
-}
-
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 15px;
-}
-
-.gallery img {
-  width: 100%;
-  border-radius: 12px;
-  background: white;
-  padding: 8px;
-}
-
-.cloud {
-  position: fixed;
-  font-size: 55px;
-  opacity: 0.5;
-  pointer-events: none;
-  animation: floatCloud 18s linear infinite;
-  z-index: -1;
-}
-
-.cloud.one {
-  top: 15%;
-  left: -100px;
-}
-
-.cloud.two {
-  top: 65%;
-  left: -150px;
-  animation-delay: 8s;
-}
-
-@keyframes floatCloud {
-  from { transform: translateX(0); }
-  to { transform: translateX(120vw); }
-}
-
-footer {
-  background: #075da8;
-  color: white;
-  text-align: center;
-  padding: 25px;
-  margin-top: 40px;
-}
-
-#tvIntro {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: black;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #70caff;
-  font-size: 28px;
-  text-align: center;
-  animation: tvOff 2.5s forwards;
-}
-
-#tvIntro p {
-  animation: flicker 0.2s infinite alternate;
-}
-
-@keyframes flicker {
-  from { opacity: 0.4; }
-  to { opacity: 1; }
-}
-
-@keyframes tvOff {
-  0%, 65% { opacity: 1; }
-  100% {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
-}
-
-.secret-text {
-  color: #075da8;
-  font-size: 20px;
-}
-
-@media(max-width: 600px) {
-  header h1 {
-    font-size: 30px;
-  }
-
-  nav button {
-    padding: 10px;
-  }
-}
+:root{--ink:#17304d;--blue:#68c7f4;--deep:#187ab5;--panel:rgba(255,255,255,.91);--shadow:0 8px 24px #16476a30}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Trebuchet MS,Arial,sans-serif;background:linear-gradient(#73cef7,#d8f5ff 62%,#fff);min-height:100vh}
+body[data-bg="space"]{background:radial-gradient(circle at 20% 20%,#fff 1px,transparent 2px),radial-gradient(circle at 70% 60%,#fff 1px,transparent 2px),linear-gradient(135deg,#101333,#293e82,#17172e);background-size:90px 90px,130px 130px,auto;color:#fff}
+body[data-bg="sunset"]{background:linear-gradient(#ffad9a,#ffd68c 55%,#8bc9df)}
+body[data-bg="night"]{background:linear-gradient(#101a45,#354c86 60%,#667eb1);color:#fff}
+body[data-bg="jungle"]{background:linear-gradient(#7ccf9a,#d5efad)}
+body[data-bg="island"]{background:linear-gradient(#72d5f5 0 55%,#ffe3a1 55%,#e8c878)}
+header{padding:18px 16px 10px;text-align:center}.logo{font-size:clamp(2.5rem,8vw,5rem);font-weight:1000;letter-spacing:3px;color:#fff;text-shadow:3px 4px 0 #167bb4,6px 7px 0 #155b8a;animation:bob 2s infinite ease-in-out}
+@keyframes bob{50%{transform:translateY(-7px)}}.socials{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px}.socials a,.nav button,.btn{border:0;border-radius:999px;padding:10px 16px;background:#fff;color:#17628f;font-weight:bold;text-decoration:none;box-shadow:0 3px 0 #b6d9eb;cursor:pointer}.socials a:hover,.nav button:hover,.btn:hover{transform:translateY(-2px);background:#e9f8ff}
+.nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;position:sticky;top:0;z-index:20;background:#d9f4ffdd;backdrop-filter:blur(8px)}
+main{max-width:1100px;margin:auto;padding:14px}.panel{background:var(--panel);color:var(--ink);border:2px solid #ffffffb5;border-radius:22px;padding:20px;margin:16px 0;box-shadow:var(--shadow)}
+h1,h2,h3{margin-top:0}.hero{text-align:center;padding:35px 20px}.hero p{font-size:1.15rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}.character{background:#fff;border-radius:16px;padding:12px;text-align:center;box-shadow:0 4px 12px #17496b20;position:relative}.character img{width:100%;height:125px;object-fit:contain}.character h3{margin:8px 0 4px}.small{font-size:.9rem;color:#49677e}.diamond-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:14px}.diamond-card{border:0;background:transparent;cursor:pointer;color:var(--ink);font:inherit;text-align:center;position:relative;min-height:150px}.gem{width:72px;height:72px;margin:12px auto;transform:rotate(45deg);border-radius:12px 4px 12px 4px;border:3px solid #ffffffd9;box-shadow:0 5px 12px #18334b40;display:grid;place-items:center;transition:transform .2s}.gem span{transform:rotate(-45deg);font-size:26px}.diamond-card:hover .gem{transform:rotate(45deg) scale(1.12)}.diamond-card .char-icon{width:44px;height:44px;object-fit:contain;position:absolute;top:25px;left:calc(50% - 22px);pointer-events:none}
+.episode{display:grid;grid-template-columns:minmax(120px,220px) 1fr;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid #cde3ef}.episode:last-child{border:0}.episode img{width:100%;border-radius:12px;background:#d9eff9;aspect-ratio:16/9;object-fit:cover}.episode iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}.tag{display:inline-block;border-radius:99px;padding:4px 10px;background:#e7f5ff;font-size:.8rem;font-weight:bold}.tag.soon{background:#fff0c8}.tag.work{background:#ffe4e4}
+input,textarea,select{font:inherit;padding:10px;border:1px solid #a9cddd;border-radius:10px;max-width:100%}textarea{width:100%;min-height:90px}button{font:inherit}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.hidden{display:none!important}.notice{background:#fff7dc;border-left:5px solid #e4ae36;padding:12px;border-radius:10px;color:#58451a}.secret{letter-spacing:5px;font-weight:bold}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17304d;color:#fff;padding:12px 18px;border-radius:99px;z-index:50;box-shadow:var(--shadow)}
+#titleScreen{position:fixed;inset:0;z-index:100;background:linear-gradient(#68c7f4,#d8f5ff);display:none;align-items:center;justify-content:center;text-align:center;flex-direction:column}
+#titleScreen h1{font-size:clamp(3rem,12vw,7rem);color:white;text-shadow:4px 5px #187ab5;animation:bob 1.8s infinite}#titleScreen button{font-size:1.3rem;padding:14px 42px}
+#crt{position:fixed;inset:0;background:#000;z-index:110;display:none;align-items:center;justify-content:center;overflow:hidden}.crt-dot{width:5px;height:5px;background:white;border-radius:50%;box-shadow:0 0 20px white;animation:crtOn 1.7s forwards}
+@keyframes crtOn{0%{transform:scale(1);opacity:1}25%{transform:scaleX(30) scaleY(1)}55%{transform:scaleX(65) scaleY(2)}100%{transform:scale(100,70);opacity:0}}
+#ballLayer{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}.flying{position:fixed;pointer-events:none;z-index:45;transition:none;will-change:transform}
+footer{text-align:center;padding:25px;color:#315c76}.creator{font-size:.8rem;font-weight:bold;color:#126b9d}
+@media(max-width:600px){.episode{grid-template-columns:1fr}.episode img{max-width:260px}.nav{position:static}.panel{padding:15px}}
 </style>
 </head>
-
-<body>
-
-<div id="tvIntro">
-  <p>▶ THE BATTLE ISLAND<br>POWERING ON...</p>
-</div>
-
-<div class="cloud one">☁️</div>
-<div class="cloud two">☁️</div>
-
+<body data-bg="sky">
+<div id="crt"><div class="crt-dot"></div></div>
+<div id="titleScreen"><h1>THE BATTLE ISLAND</h1><p>17 contestants. One island. Endless chaos.</p><button class="btn" onclick="enterSite()">PLAY</button></div>
+<div id="ballLayer"></div>
 <header>
-  <h1>THE BATTLE ISLAND</h1>
-  <p>Welcome to the official TBI website!</p>
-  <p>Hosted by 52</p>
+  <div class="logo">TBI</div>
+  <div class="socials">
+    <a href="https://youtube.com/@mochacoffee146?si=NDxRsZVyfVbAbiRS" target="_blank" rel="noopener">▶ YouTube</a>
+    <a href="https://www.tiktok.com/@bovakb?_r=1&_t=ZP-9Cd525kaAWM" target="_blank" rel="noopener">♪ TikTok</a>
+    <a href="https://discord.gg/tqP6Xcta9A" target="_blank" rel="noopener">☁ Discord</a>
+  </div>
 </header>
-
-<nav>
-  <button onclick="showPage('home')">HOME</button>
-  <button onclick="showPage('contestants')">CONTESTANTS</button>
-  <button onclick="showPage('episodes')">EPISODES</button>
-  <button onclick="showPage('fanart')">FAN ART</button>
-  <button onclick="showPage('behind')">BEHIND THE SCENES</button>
-  <button onclick="showPage('secret')">???</button>
+<nav class="nav">
+<button onclick="showPage('home')">Home</button><button onclick="showPage('characters')">Characters</button><button onclick="showPage('diamonds')">Diamond Collection</button><button onclick="showPage('episodes')">Episodes</button><button onclick="showPage('bts')">Behind the Scenes</button><button onclick="showPage('news')">News</button><button onclick="showPage('qa')">Q&amp;A</button><button onclick="showPage('fanart')">Fan Art</button><button onclick="showPage('secrets')">Secrets</button><button onclick="showPage('achievements')">Achievements</button><button onclick="showPage('settings')">Backgrounds</button>
 </nav>
-
-<!-- HOME -->
-<section id="home" class="active">
-  <div class="panel">
-    <h2>Welcome to The Battle Island!</h2>
-    <p>Meet the contestants, watch episodes, and explore the island!</p>
-
-    <button class="big-button" onclick="showPage('contestants')">
-      MEET THE CONTESTANTS
-    </button>
-
-    <button class="big-button" onclick="showPage('episodes')">
-      WATCH EPISODES
-    </button>
-  </div>
-
-  <div class="panel">
-    <h2>🏝️ About TBI</h2>
-    <p>
-      Welcome to The Battle Island, where contestants compete
-      in challenges and try to win!
-    </p>
-    <p>Stay tuned for new episodes and updates!</p>
-  </div>
-
-  <div class="panel">
-    <h2>📺 Meet Your Host</h2>
-    <h3>52</h3>
-    <p>The host of The Battle Island!</p>
-  </div>
+<main>
+<section id="home" class="page">
+<div class="panel hero"><h1>Welcome to The Battle Island!</h1><p>Meet the contestants, watch episodes, and explore the island!</p><button class="btn" onclick="showPage('characters')">Meet the contestants</button> <button class="btn" onclick="showPage('episodes')">Watch episodes</button></div>
+<div class="panel"><h2>Latest TBI updates</h2><p>Episode 1 Redone is in production! Episode 2 is coming soon.</p><button class="btn" onclick="showPage('news')">Read TBI News</button></div>
 </section>
-
-<!-- CONTESTANTS -->
-<section id="contestants">
-  <h2>Meet the Contestants!</h2>
-  <p style="text-align:center">Click a character to see their profile.</p>
-
-  <div id="characterList"></div>
-
-  <div class="panel" id="profile">
-    <h2 id="profileName"></h2>
-    <img id="profileImage" alt="Character drawing">
-    <p id="profileDescription"></p>
-    <button onclick="closeProfile()">CLOSE PROFILE</button>
-  </div>
-</section>
-
-<!-- EPISODES -->
-<section id="episodes">
-  <h2>📺 TBI Episodes</h2>
-
-  <div class="panel">
-    <h3>Episode 1</h3>
-    <p>The Battle Island - Episode 1</p>
-
-    <div class="video-container">
-      <iframe
-        src="https://www.youtube.com/embed/uw_RaXYgAK0"
-        title="The Battle Island Episode 1"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen>
-      </iframe>
-    </div>
-  </div>
-
-  <div class="panel">
-    <h3>Episode 1 (Redone)</h3>
-    <p>Currently in production!</p>
-    <p>Coming soon...</p>
-  </div>
-
-  <div class="panel">
-    <h3>Episode 2</h3>
-    <p>Coming soon!</p>
-  </div>
-</section>
-
-<!-- FAN ART -->
-<section id="fanart">
-  <h2>🎨 Fan Art Gallery</h2>
-
-  <div class="panel">
-    <p>Welcome to the TBI fan art gallery!</p>
-    <p>Fan art will be displayed here.</p>
-    <p>Check back for artwork from the community!</p>
-  </div>
-
-  <div class="gallery">
-    <div class="panel">
-      <h3>Fan Art Slot 1</h3>
-      <p>Artwork coming soon!</p>
-    </div>
-
-    <div class="panel">
-      <h3>Fan Art Slot 2</h3>
-      <p>Artwork coming soon!</p>
-    </div>
-
-    <div class="panel">
-      <h3>Fan Art Slot 3</h3>
-      <p>Artwork coming soon!</p>
-    </div>
-  </div>
-</section>
-
-<!-- BEHIND THE SCENES -->
-<section id="behind">
-  <h2>🎬 Behind the Scenes</h2>
-
-  <div class="panel">
-    <h3>Making TBI</h3>
-    <p>
-      This is where you can see animation progress,
-      drawings, bloopers, and other behind-the-scenes content!
-    </p>
-  </div>
-
-  <div class="panel">
-    <h3>Episode 1 Redone</h3>
-    <p>Currently being worked on!</p>
-  </div>
-</section>
-
-<!-- SECRET PAGE -->
-<section id="secret">
-  <h2>🔒 Secret Page</h2>
-
-  <div class="panel">
-    <p class="secret-text">You found a mysterious page...</p>
-    <p>There might be more to this island than you think.</p>
-    <p>Keep looking. 👀</p>
-  </div>
-</section>
-
-<footer>
-  <p>The Battle Island © 2026</p>
-  <p>Made by the creator of TBI!</p>
-  <button onclick="toggleSound()">🔊 TOGGLE SOUND</button>
-</footer>
-
+<section id="characters" class="page hidden"><div class="panel"><h1>Meet the contestants</h1><p>Click a character to learn a little about them.</p><div id="characterGrid" class="grid"></div></div></section>
+<section id="diamonds" class="page hidden"><div class="panel"><h1>💎 The Diamond Collection</h1><p>Click a character's diamond. Some have surprises…</p><div id="diamondGrid" class="diamond-grid"></div><p class="small">Hint: Keep clicking Ball's diamond. You might cause a little chaos.</p></div></section>
+<section id="episodes" class="page hidden"><div class="panel"><h1>🎬 Episodes</h1><div class="episode"><div><img src="https://img.youtube.com/vi/uw_RaXYgAK0/hqdefault.jpg" alt="Episode 1 thumbnail"></div><div><h2>The Battle Island – Episode 1</h2><span class="tag">Available</span><p>Watch the first TBI episode.</p><button class="btn" onclick="toggleEpisode()">Watch episode</button><div id="episodePlayer" class="hidden"><iframe src="https://www.youtube.com/embed/uw_RaXYgAK0" title="The Battle Island Episode 1" allowfullscreen></iframe></div></div></div>
+<div class="episode"><div><img src="" alt="Episode 1 Redone thumbnail coming soon"></div><div><h2>The Battle Island – Episode 1 Redone</h2><span class="tag work">In production</span><p>A redone version is being worked on!</p></div></div>
+<div class="episode"><div><img src="" alt="Episode 2 thumbnail coming soon"></div><div><h2>The Battle Island – Episode 2</h2><span class="tag soon">Coming soon</span><p>Stay tuned for the next episode.</p></div></div></div></section>
+<section id="bts" class="page hidden"><div class="panel"><h1>🎤 Behind the Scenes</h1><p>See how TBI is made, from voice acting to animation!</p><div class="grid">
+<div class="character"><h3>🎤 Voice Actors</h3><p>Meet the people behind the characters.</p></div><div class="character"><h3>🎨 Character Design</h3><p>Early drawings, redesigns and concepts.</p></div><div class="character"><h3>🎞️ Animation Process</h3><p>FlipaClip progress and unfinished scenes.</p></div><div class="character"><h3>🎵 Music &amp; Sound</h3><p>Songs, sound effects and audio production.</p></div><div class="character"><h3>✏️ Concept Art</h3><p>Sketches and scrapped ideas.</p></div><div class="character"><h3>📸 Production Photos</h3><p>Screenshots from behind the scenes.</p></div><div class="character"><h3>🗣️ Creator Notes</h3><p>Updates and notes from the creator.</p></div></div>
+<h2 style="margin-top:24px">Voice actor profiles</h2><div class="notice">The public profile area is ready to display voice actors. A secure sign-in and database still need to be connected before actors can create or edit their own profiles. This page won't pretend that a local browser form is a secure account system.</div><div id="actorProfiles" class="grid"><p class="small">Voice actor profiles will appear here after the secure profile service is connected.</p></div>
+</div></section>
+<section id="news" class="page hidden"><div class="panel"><h1>📰 TBI News</h1><article><span class="creator">OFFICIAL TBI CREATOR</span><h2>Episode 1 Redone is in production!</h2><p>Work is underway on the redone first episode.</p></article><hr><article><span class="creator">OFFICIAL TBI CREATOR</span><h2>Welcome to the TBI website!</h2><p>Explore the contestants, diamonds, episodes, and secrets.</p></article><p class="small">New announcements can be added to this page when the website is updated.</p></div></section>
+<section id="qa" class="page hidden"><div class="panel"><h1>❓ TBI Q&amp;A</h1><p>Ask questions about TBI and see the creator's replies.</p><div class="notice">Shared comments and GitHub-account sign-in need to be connected through Giscus/GitHub Discussions. The comment box will be enabled after the repository's Discussions category and Giscus IDs are configured.</div><p><a href="https://github.com/M0chaC0ff33/TBI-Website/discussions" target="_blank" rel="noopener">Visit TBI GitHub Discussions</a></p><p class="small">Once configured, visitors can sign in with GitHub to ask questions and the creator can reply.</p></div></section>
+<section id="fanart" class="page hidden"><div class="panel"><h1>🖼️ Fan Art Gallery</h1><p>Choose an image to preview it in this browser.</p><input type="file" id="fanFile" accept="image/*"><div id="fanPreview" class="grid"></div><p class="small">Local previews are only visible on this device. To share fan art with everyone, it must be uploaded to the website repository or a connected image service.</p></div></section>
+<section id="secrets" class="page hidden"><div class="panel"><h1>🔐 Secrets</h1><p>Find five hidden letters around the website. Put them together to discover the secret word.</p><p>Enter the secret word:</p><div class="row"><input id="secretInput" maxlength="12" placeholder="Secret word"><button class="btn" onclick="checkSecret()">Unlock</button></div><p id="secretResult" class="small"></p><p class="small">Some secrets may appear when exploring different sections.</p></div></section>
+<section id="achievements" class="page hidden"><div class="panel"><h1>🏆 Achievements</h1><p id="achievementCount">0 achievements unlocked</p><div id="achievementList" class="grid"></div></div></section>
+<section id="settings" class="page hidden"><div class="panel"><h1>🎨 Background Customizer</h1><p>Choose a background. Your choice is saved in this browser.</p><div class="row"><button class="btn" onclick="setBg('sky')">Blue Sky</button><button class="btn" onclick="setBg('island')">Tropical Island</button><button class="btn" onclick="setBg('space')">Outer Space</button><button class="btn" onclick="setBg('sunset')">Sunset</button><button class="btn" onclick="setBg('night')">Night Sky</button><button class="btn" onclick="setBg('jungle')">Jungle</button></div><h2 style="margin-top:22px">Upload your own background</h2><input id="bgUpload" type="file" accept="image/*"><p class="small">Your uploaded background is only for you on this browser. It is not uploaded to the public website.</p><button class="btn" onclick="clearCustomBg()">Remove uploaded background</button></div></section>
+</main>
+<footer>Made with 💙 for The Battle Island · TBI</footer>
 <script>
-const characters = [
-  "Cup",
-  "Couch",
-  "Microphone",
-  "Ball",
-  "Fridge",
-  "Microwave",
-  "Book",
-  "Marshmallow",
-  "Door",
-  "Doormat",
-  "Lighter",
-  "Trash Can",
-  "Can",
-  "Monitor",
-  "Mini Cup",
-  "Robot",
-  "Rice Bowl"
+const characters=[
+{name:"Cup",file:"cup intro.png",likes:"Outer space",dislikes:"Loudness",personality:"A bit angry, but nice."},
+{name:"Couch",file:"couch intro.png",likes:"",dislikes:"",personality:""},
+{name:"Microphone",file:"microphone intro.png",likes:"",dislikes:"",personality:""},
+{name:"Ball",file:"ball intro.png",likes:"",dislikes:"",personality:""},
+{name:"Fridge",file:"fridge intro.png",likes:"",dislikes:"",personality:""},
+{name:"Microwave",file:"microwave image.png",likes:"",dislikes:"",personality:""},
+{name:"Book",file:"book intro.png",likes:"",dislikes:"",personality:""},
+{name:"Marshmallow",file:"marshmallow intro.png",likes:"",dislikes:"",personality:""},
+{name:"Door",file:"door intro.png",likes:"",dislikes:"",personality:""},
+{name:"Doormat",file:"doormat intro.png",likes:"",dislikes:"",personality:""},
+{name:"Lighter",file:"lighter intro.png",likes:"",dislikes:"",personality:""},
+{name:"Trash Can",file:"trashcan intro.png",likes:"",dislikes:"",personality:""},
+{name:"Can",file:"can intro.png",likes:"",dislikes:"",personality:""},
+{name:"Monitor",file:"monitor intro.png",likes:"",dislikes:"",personality:""},
+{name:"Mini Cup",file:"mini cup intro.png",likes:"",dislikes:"",personality:""},
+{name:"Robot",file:"robot intro.png",likes:"",dislikes:"",personality:""},
+{name:"Rice Bowl",file:"rice bowl intro.png",likes:"",dislikes:"",personality:""}
 ];
-
-function imageName(name) {
-  if (name === "Microwave") return "microwave image.png";
-  if (name === "Trash Can") return "trashcan intro.png";
-
-  return name.toLowerCase() + " intro.png";
+const colors=["#ffb3c7","#b8a7ff","#ffcf7a","#a9e7ff","#b7e6c1","#ffd0a6","#c8b4ff","#fff0a8","#a7d8ff","#f6c3e7","#ffc2a2","#b9c8d8","#f7dc8a","#b9d6ff","#ffc7e4","#a9e0c5","#f1d1a5"];
+function imagePath(file){return encodeURI(file)}
+function renderCharacters(){
+ const grid=document.getElementById("characterGrid"), diamonds=document.getElementById("diamondGrid");
+ characters.forEach((c,i)=>{
+  const card=document.createElement("div");card.className="character";
+  card.innerHTML=`<img src="${imagePath(c.file)}" alt="${c.name}" onerror="this.style.opacity='.2';this.alt='Image not found: ${c.file}'"><h3>${c.name}</h3><p class="small">${c.personality||"TBI contestant"}</p>${c.likes?`<p class="small">Likes: ${c.likes}<br>Dislikes: ${c.dislikes}</p>`:""}`;
+  grid.appendChild(card);
+  const d=document.createElement("button");d.className="diamond-card";d.dataset.index=i;
+  const opposite=colors[i];d.innerHTML=`<div class="gem" style="background:${opposite}"><span>✦</span></div><img class="char-icon" src="${imagePath(c.file)}" alt=""><strong>${c.name}</strong>`;
+  d.addEventListener("click",()=>diamondClick(i,d));diamonds.appendChild(d);
+ });
 }
-
-const descriptions = {
-  "Cup": "Likes: Outer space. Dislikes: Loudness. Personality: A bit angry, but nice."
-};
-
-const characterList = document.getElementById("characterList");
-
-characters.forEach(name => {
-  const card = document.createElement("div");
-  card.className = "character";
-
-  const img = document.createElement("img");
-  img.src = encodeURI(imageName(name));
-  img.alt = name;
-
-  img.onerror = () => {
-    img.alt = "Image not found: " + imageName(name);
-  };
-
-  const title = document.createElement("h3");
-  title.textContent = name;
-
-  card.appendChild(img);
-  card.appendChild(title);
-
-  card.onclick = () => openProfile(name);
-
-  characterList.appendChild(card);
+let ballClicks=0,physicsOn=false,physicsItems=[];
+function diamondClick(i,el){
+ const c=characters[i];
+ if(i===3&&!physicsOn){ballClicks++;if(ballClicks>=5+Math.floor(Math.random()*6)){startBallPhysics();return}}
+ if(i===0){toast("Cup is thinking about outer space. 🌌");unlock("space");}
+ else if(i===3){toast("Ball: boing!");}
+ else {el.animate([{transform:"scale(1)"},{transform:"scale(1.18) rotate(8deg)"},{transform:"scale(1)"}],{duration:450});toast(c.name+"'s diamond sparkles! ✨")}
+}
+function startBallPhysics(){
+ physicsOn=true;ballClicks=0;toast("BALL PHYSICS ACTIVATED!!");
+ const ball=characters[3],layer=document.getElementById("ballLayer");
+ const el=document.createElement("div");el.className="flying";el.innerHTML=`<img src="${imagePath(ball.file)}" alt="Ball" style="width:74px;height:74px;object-fit:contain">`;layer.appendChild(el);
+ let x=window.innerWidth*.48,y=100,vx=5,vy=1,rot=0,frames=0;
+ function tick(){
+  if(!el.isConnected)return;
+  const w=74,h=74;x+=vx;y+=vy;vy+=.42;rot+=vx*1.4;
+  if(x<0||x+w>innerWidth){vx*=-.88;x=Math.max(0,Math.min(innerWidth-w,x))}
+  if(y+h>innerHeight){y=innerHeight-h;vy*=-.83;if(Math.abs(vy)<2.2)vy=-7}
+  el.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg)`;
+  document.querySelectorAll(".diamond-card").forEach((d,idx)=>{
+   const r=d.getBoundingClientRect();if(r.width&&x<r.right&&x+w>r.left&&y<r.bottom&&y+h>r.top){
+    d.animate([{transform:"translate(0,0) rotate(0)"},{transform:`translate(${(Math.random()-.5)*70}px,${-20-Math.random()*30}px) rotate(${(Math.random()-.5)*35}deg)`},{transform:"translate(0,0) rotate(0)"}],{duration:650});
+   }
+  });
+  frames++;if(frames<1100)requestAnimationFrame(tick);else{el.remove();physicsOn=false;toast("Ball finally settled down. 😅")}
+ }
+ requestAnimationFrame(tick);
+}
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+ const page=document.getElementById(id);if(page)page.classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+ const letters={characters:"M",episodes:"O",bts:"C",news:"H",fanart:"A"};
+ if(letters[id]){sessionStorage.setItem("letter_"+id,letters[id]);}
+ if(id==="achievements")renderAchievements();
+}
+function toggleEpisode(){document.getElementById("episodePlayer").classList.toggle("hidden")}
+function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
+function getAchievements(){try{return JSON.parse(localStorage.getItem("tbiAchievements")||"{}")}catch(e){return{}}}
+function unlock(id){const a=getAchievements();if(!a[id]){a[id]=new Date().toLocaleDateString();localStorage.setItem("tbiAchievements",JSON.stringify(a));toast("Achievement unlocked! 🏆");}}
+const achievementNames={space:"Space Dreamer",mocha:"The Secret Word",explorer:"Island Explorer"};
+function renderAchievements(){const a=getAchievements();document.getElementById("achievementCount").textContent=Object.keys(a).length+" achievements unlocked";const list=document.getElementById("achievementList");list.innerHTML="";Object.entries(a).forEach(([id,date])=>{const d=document.createElement("div");d.className="character";d.innerHTML=`<h3>🏆 ${achievementNames[id]||id}</h3><span class="tag">Rare</span><p class="small">Unlocked: ${date}</p>`;list.appendChild(d)});if(!Object.keys(a).length)list.innerHTML="<p>No achievements yet. Start exploring!</p>"}
+function checkSecret(){const v=document.getElementById("secretInput").value.trim().toUpperCase();if(v==="MOCHA"){document.getElementById("secretResult").textContent="You found the secret! ☕";unlock("mocha")}else document.getElementById("secretResult").textContent="Not quite. Keep exploring!";}
+function setBg(bg){document.body.dataset.bg=bg;localStorage.setItem("tbiBg",bg);document.body.style.backgroundImage="";}
+function clearCustomBg(){localStorage.removeItem("tbiCustomBg");document.body.style.backgroundImage="";setBg("sky");toast("Back to Blue Sky!")}
+document.getElementById("bgUpload").addEventListener("change",e=>{
+ const f=e.target.files[0];if(!f)return;if(f.size>1800000){toast("That image is too large. Try one under 1.8 MB.");return}
+ const reader=new FileReader();reader.onload=()=>{try{localStorage.setItem("tbiCustomBg",reader.result);document.body.style.backgroundImage=`url("${reader.result}")`;document.body.style.backgroundSize="cover";document.body.style.backgroundAttachment="fixed";toast("Your personal background is set!")}catch(err){toast("Couldn't save that image. Try a smaller one.")}};reader.readAsDataURL(f);
 });
-
-function openProfile(name) {
-  document.getElementById("profile").style.display = "block";
-
-  document.getElementById("profileName").textContent = name;
-
-  document.getElementById("profileImage").src =
-    encodeURI(imageName(name));
-
-  document.getElementById("profileDescription").textContent =
-    descriptions[name] || "More information about " + name + " coming soon!";
-
-  document.getElementById("profile").scrollIntoView({
-    behavior: "smooth"
-  });
-}
-
-function closeProfile() {
-  document.getElementById("profile").style.display = "none";
-}
-
-function showPage(page) {
-  document.querySelectorAll("section").forEach(section => {
-    section.classList.remove("active");
-  });
-
-  document.getElementById(page).classList.add("active");
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
-}
-
-let soundOn = true;
-
-function toggleSound() {
-  soundOn = !soundOn;
-
-  if (soundOn) {
-    try {
-      const audio = new AudioContext();
-      const oscillator = audio.createOscillator();
-      const gain = audio.createGain();
-
-      oscillator.connect(gain);
-      gain.connect(audio.destination);
-
-      oscillator.frequency.value = 600;
-      gain.gain.value = 0.08;
-
-      oscillator.start();
-      oscillator.stop(audio.currentTime + 0.15);
-    } catch (error) {
-      console.log("Sound is unavailable.");
-    }
-  }
-}
+function clearCustomBg(){localStorage.removeItem("tbiCustomBg");document.body.style.backgroundImage="";document.body.style.backgroundSize="";setBg("sky");toast("Back to Blue Sky!")}
+document.getElementById("fanFile").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);const img=document.createElement("img");img.src=url;img.style="width:100%;max-height:220px;object-fit:contain;border-radius:12px";const box=document.createElement("div");box.className="character";box.appendChild(img);const p=document.createElement("p");p.textContent=f.name;box.appendChild(p);document.getElementById("fanPreview").appendChild(box);});
+function enterSite(){const title=document.getElementById("titleScreen"),crt=document.getElementById("crt");title.style.display="none";crt.style.display="flex";crt.querySelector(".crt-dot").style.animation="none";void crt.offsetWidth;crt.querySelector(".crt-dot").style.animation="crtOn 1.2s reverse forwards";setTimeout(()=>{crt.style.display="none";showPage("home")},1200)}
+function bootIntro(){const crt=document.getElementById("crt");crt.style.display="flex";setTimeout(()=>{crt.style.display="none";document.getElementById("titleScreen").style.display="flex"},1600)}
+const savedBg=localStorage.getItem("tbiBg");if(savedBg)setBg(savedBg);const custom=localStorage.getItem("tbiCustomBg");if(custom){document.body.style.backgroundImage=`url("${custom}")`;document.body.style.backgroundSize="cover";document.body.style.backgroundAttachment="fixed"}
+renderCharacters();renderAchievements();bootIntro();
 </script>
-
 </body>
 </html>
