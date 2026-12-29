@@ -1,46 +1,259 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Battle Island | TBI</title>
+<title>The Battle Island - TBI</title>
 <style>
-:root{--blue:#55b9f5;--deep:#1269a8;--ink:#17344a;--card:#ffffffed}
-*{box-sizing:border-box}body{margin:0;font-family:Trebuchet MS,Arial,sans-serif;color:var(--ink);background:linear-gradient(#63c4ff,#c8edff 58%,#e8f9ff);min-height:100vh}
-header{padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;background:#ffffffa8;position:sticky;top:0;backdrop-filter:blur(8px);z-index:5;border-bottom:3px solid #fff}
-.logo{font-size:clamp(25px,4vw,38px);font-weight:1000;color:#0873bd;text-shadow:2px 2px white}
-nav{display:flex;gap:8px;flex-wrap:wrap}button{border:0;border-radius:12px;padding:10px 14px;background:#087cc4;color:white;font-weight:bold;cursor:pointer}button:hover{background:#07598e}
-main{max-width:1050px;margin:25px auto;padding:0 18px}.hero{min-height:270px;text-align:center;padding:50px 20px;border:5px solid white;border-radius:25px;background:linear-gradient(#4bb7f4aa,#d9f4ffdd),radial-gradient(circle at 80% 15%,white 0 8%,transparent 9%);box-shadow:0 8px 20px #2674a333}
-h1{font-size:clamp(38px,8vw,70px);margin:8px;color:#0873bd;text-shadow:3px 3px white}.hero p{font-size:19px}.section{display:none}.section.active{display:block}.panel{background:var(--card);border:3px solid white;border-radius:20px;padding:22px;margin:20px 0;box-shadow:0 5px 15px #23658a22}
-h2{color:#0873bd}.characters{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.char{background:#e6f7ff;border:2px solid #8bd4ff;border-radius:15px;padding:18px 10px;text-align:center;font-weight:bold;cursor:pointer}.char:hover{transform:translateY(-3px);background:#d4f0ff}.char small{display:block;font-weight:normal;margin-top:6px}
-#profile{display:none}.back{background:#5d7b8e;margin-bottom:12px}.sky{font-size:45px}.muted{color:#557184}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}.gallery img{width:100%;border-radius:12px;border:3px solid white}.hidden-clue{color:#8ab8d2;font-size:11px;cursor:pointer}footer{text-align:center;padding:25px;color:#315b73}
-body.dark{background:linear-gradient(#102a48,#173b5c);color:#eaf7ff}body.dark header,body.dark .panel{background:#193d5beF;color:#eaf7ff}body.dark h2,body.dark .logo{color:#8bd5ff}body.dark .char{background:#285675;color:white;border-color:#5599c0}
-#intro{position:fixed;inset:0;background:#05090d;z-index:20;display:flex;align-items:center;justify-content:center;color:white;animation:fadeout 1s ease 2.8s forwards}
-#intro .screen{font-size:clamp(40px,10vw,90px);font-weight:1000;letter-spacing:5px;opacity:0;animation:power 1.4s ease .5s forwards}
-@keyframes power{0%{opacity:0;transform:scaleY(.02);filter:brightness(5)}45%{opacity:1;transform:scaleY(.05)}100%{opacity:1;transform:scaleY(1)}}
-@keyframes fadeout{to{opacity:0;visibility:hidden}}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #17345c;
+  background: linear-gradient(#55baff, #d5f2ff);
+  min-height: 100vh;
+}
+header {
+  text-align: center;
+  padding: 35px 15px;
+  background: #269ce9;
+  color: white;
+  border-bottom: 5px solid white;
+}
+header h1 { font-size: 42px; margin: 5px; }
+nav {
+  background: #1679c7;
+  padding: 13px;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+nav button {
+  background: white;
+  color: #1769a8;
+  border: 0;
+  padding: 10px 14px;
+  margin: 4px;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+section { display: none; padding: 25px 15px; text-align: center; }
+section.active { display: block; }
+h2 { color: #075b9d; }
+.characters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 18px;
+  max-width: 1000px;
+  margin: 20px auto;
+}
+.character {
+  background: white;
+  border: 3px solid #8bd4ff;
+  border-radius: 15px;
+  padding: 12px;
+  cursor: pointer;
+  transition: transform .2s;
+}
+.character:hover { transform: translateY(-5px); }
+.character img {
+  width: 100%;
+  height: 145px;
+  object-fit: contain;
+}
+.character h3 { margin: 8px 0 2px; }
+.panel {
+  background: white;
+  max-width: 750px;
+  margin: 20px auto;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px #2679aa44;
+}
+.panel img {
+  max-width: 230px;
+  max-height: 250px;
+  object-fit: contain;
+}
+.big-button {
+  background: #1679c7;
+  color: white;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 20px;
+  cursor: pointer;
+  margin: 8px;
+}
+#secret { background: #172033; color: white; }
+#secret h2 { color: #a9d9ff; }
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #174d78;
+}
 </style>
 </head>
 <body>
-<div id="intro"><div class="screen">TBI</div></div>
-<header><div class="logo">🌴 THE BATTLE ISLAND</div><nav>
-<button onclick="show('home')">HOME</button><button onclick="show('characters')">CHARACTERS</button><button onclick="show('episodes')">EPISODES</button><button onclick="show('fanart')">FAN ART</button><button onclick="show('behind')">BEHIND THE SCENES</button><button onclick="document.body.classList.toggle('dark')">☾</button>
-</nav></header>
-<main>
-<section id="home" class="section active"><div class="hero"><div class="sky">☁️ ☀️ ☁️</div><h1>THE BATTLE ISLAND</h1><p>Welcome to the island! Meet the contestants, explore episodes, and look for secrets.</p><button onclick="show('characters')">MEET THE CONTESTANTS</button></div>
-<div class="panel"><h2>📺 Welcome to TBI!</h2><p>A competition show hosted by 52. Explore the site and keep your eyes open… there might be something hidden.</p></div><p class="hidden-clue" onclick="show('secret')">there's nothing interesting here...</p></section>
-<section id="characters" class="section"><div class="panel"><h2>Meet the contestants</h2><p>Choose a character to see their profile.</p><div class="characters" id="characterList"></div><div id="profile" class="panel"></div></div></section>
-<section id="episodes" class="section"><div class="panel"><h2>📺 Episodes</h2><p>Episodes will appear here when they're ready.</p><p class="muted">Episode videos and links can be added later.</p></div></section>
-<section id="fanart" class="section"><div class="panel"><h2>🎨 Fan art gallery</h2><p>Choose an image from your device to preview it here. This preview is local to your browser.</p><input type="file" accept="image/*" multiple onchange="previewArt(event)"><div class="gallery" id="gallery"></div></div></section>
-<section id="behind" class="section"><div class="panel"><h2>🎬 Behind the scenes</h2><p>Drawings, animation progress, bloopers, and production updates will go here.</p></div></section>
-<section id="secret" class="section"><div class="panel"><h2>???</h2><p>You found a hidden page.</p><p>Someone is watching from somewhere on the island.</p><button onclick="show('home')">Go back</button></div></section>
-</main><footer>THE BATTLE ISLAND • TBI</footer>
+
+<header>
+  <h1>🏝️ THE BATTLE ISLAND</h1>
+  <p>Welcome to TBI!</p>
+  <p>17 contestants. One island. Who will win?</p>
+</header>
+
+<nav>
+  <button onclick="showPage('home')">HOME</button>
+  <button onclick="showPage('contestants')">CONTESTANTS</button>
+  <button onclick="showPage('episodes')">EPISODES</button>
+  <button onclick="showPage('fanart')">FAN ART</button>
+  <button onclick="showPage('behind')">BEHIND THE SCENES</button>
+  <button onclick="showPage('secret')">???</button>
+</nav>
+
+<section id="home" class="active">
+  <div class="panel">
+    <h2>Welcome to The Battle Island!</h2>
+    <p>Meet the contestants, watch episodes, and explore the island!</p>
+    <button class="big-button" onclick="showPage('contestants')">MEET THE CONTESTANTS</button>
+    <button class="big-button" onclick="showPage('episodes')">WATCH EPISODES</button>
+  </div>
+</section>
+
+<section id="contestants">
+  <h2>Meet the Contestants!</h2>
+  <p>Click a character to learn more about them.</p>
+  <div class="characters" id="characterList"></div>
+  <div class="panel" id="profile" style="display:none">
+    <h2 id="profileName"></h2>
+    <img id="profileImage" alt="Character">
+    <p id="profileDescription"></p>
+    <button class="big-button" onclick="closeProfile()">CLOSE</button>
+  </div>
+</section>
+
+<section id="episodes">
+  <h2>Episodes</h2>
+  <div class="panel">
+    <h3>TBI Episodes</h3>
+    <p>Episode videos will appear here!</p>
+    <p>Check back when new episodes are released.</p>
+    <video controls width="100%" style="max-width:600px">
+      Your browser does not support video.
+    </video>
+  </div>
+</section>
+
+<section id="fanart">
+  <h2>Fan Art Gallery</h2>
+  <div class="panel">
+    <p>Have you made TBI fan art?</p>
+    <p>Fan art gallery coming soon!</p>
+  </div>
+</section>
+
+<section id="behind">
+  <h2>Behind the Scenes</h2>
+  <div class="panel">
+    <p>Take a look behind the making of TBI!</p>
+    <p>Drawings, animation, and other fun stuff will go here.</p>
+  </div>
+</section>
+
+<section id="secret">
+  <h2>???</h2>
+  <div class="panel" style="background:#26344b;color:white">
+    <h3>You've found something...</h3>
+    <p>There might be more to this island than meets the eye.</p>
+    <p>Keep looking.</p>
+  </div>
+</section>
+
+<footer>
+  <p>THE BATTLE ISLAND • TBI</p>
+  <button class="big-button" onclick="toggleSound()">🔊 Sound On/Off</button>
+</footer>
+
 <script>
-const names=['Cup','Couch','Microphone','Ball','Fridge','Microwave','C','Book','Marshmallow','Eraser','Door','Doormat','Lighter','Trash Can','Can','TV'];
-const data={Cup:{likes:'Outer space',dislikes:'Loudness',personality:'A bit angry, but also nice. Normally a bit angry.'}};
-const list=document.getElementById('characterList');
-names.forEach(n=>{let b=document.createElement('button');b.className='char';b.innerHTML=n+'<small>View profile →</small>';b.onclick=()=>profile(n);list.appendChild(b)});
-function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('profile').style.display='none';window.scrollTo(0,0)}
-function profile(n){let d=data[n]||{};let p=document.getElementById('profile');p.style.display='block';p.innerHTML='<button class="back" onclick="document.getElementById(\\'profile\\').style.display=\\'none\\'">← Back to characters</button><h2>'+n+'</h2><p><b>Likes:</b> '+(d.likes||'To be added')+'</p><p><b>Dislikes:</b> '+(d.dislikes||'To be added')+'</p><p><b>Personality:</b> '+(d.personality||'To be added')+'</p>';p.scrollIntoView({behavior:'smooth'})}
-function previewArt(e){const g=document.getElementById('gallery');[...e.target.files].forEach(f=>{let img=document.createElement('img');img.src=URL.createObjectURL(f);g.appendChild(img)})}
-</script></body></html>
+const characters = [
+  "Cup", "Couch", "Microphone", "Ball", "Fridge",
+  "Microwave", "Book", "Marshmallow", "Door", "Doormat",
+  "Lighter", "Trash Can", "Can", "Monitor", "Mini Cup",
+  "Robot", "Rice Bowl"
+];
+
+function imageName(name) {
+  if (name === "Microwave") return "microwave image.png";
+  return name + " intro.png";
+}
+
+const characterList = document.getElementById("characterList");
+
+characters.forEach(name => {
+  const card = document.createElement("div");
+  card.className = "character";
+
+  const img = document.createElement("img");
+  img.src = imageName(name);
+  img.alt = name;
+  img.onerror = () => {
+    img.alt = "Image not found: " + imageName(name);
+  };
+
+  const title = document.createElement("h3");
+  title.textContent = name;
+
+  card.appendChild(img);
+  card.appendChild(title);
+  card.onclick = () => openProfile(name);
+
+  characterList.appendChild(card);
+});
+
+function openProfile(name) {
+  document.getElementById("profile").style.display = "block";
+  document.getElementById("profileName").textContent = name;
+  document.getElementById("profileImage").src = imageName(name);
+
+  let description = "More information about " + name + " coming soon!";
+
+  if (name === "Cup") {
+    description = "Likes: Outer space. Dislikes: Loudness. Personality: Normally a bit angry, but nice.";
+  }
+
+  document.getElementById("profileDescription").textContent = description;
+  document.getElementById("profile").scrollIntoView({behavior:"smooth"});
+}
+
+function closeProfile() {
+  document.getElementById("profile").style.display = "none";
+}
+
+function showPage(page) {
+  document.querySelectorAll("section").forEach(section => {
+    section.classList.remove("active");
+  });
+  document.getElementById(page).classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+let soundOn = true;
+function toggleSound() {
+  soundOn = !soundOn;
+  if (soundOn) {
+    const audio = new AudioContext();
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+    oscillator.frequency.value = 600;
+    gain.gain.value = 0.08;
+    oscillator.start();
+    oscillator.stop(audio.currentTime + 0.15);
+  }
+}
+</script>
+</body>
+</html>
