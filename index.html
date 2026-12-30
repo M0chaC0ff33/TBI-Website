@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,13 +25,24 @@ input,textarea,select{font:inherit;padding:10px;border:1px solid #a9cddd;border-
 @keyframes crtOn{0%{transform:scale(1);opacity:1}25%{transform:scaleX(30) scaleY(1)}55%{transform:scaleX(65) scaleY(2)}100%{transform:scale(100,70);opacity:0}}
 #ballLayer{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}.flying{position:fixed;pointer-events:none;z-index:45;transition:none;will-change:transform}
 footer{text-align:center;padding:25px;color:#315c76}.creator{font-size:.8rem;font-weight:bold;color:#126b9d}
+#floodLayer{position:fixed;inset:0;z-index:39;pointer-events:none;overflow:hidden;display:none;background:linear-gradient(transparent 45%,rgba(45,177,235,.48) 45%)}
+.floatie{position:absolute;width:64px;height:64px;object-fit:contain;animation:floatAround var(--dur,5s) ease-in-out infinite alternate;filter:drop-shadow(0 4px 4px #17496b44)}
+@keyframes floatAround{0%{transform:translate(0,0) rotate(-12deg)}50%{transform:translate(var(--dx,35px),-35px) rotate(12deg)}100%{transform:translate(calc(var(--dx,35px)*-1),15px) rotate(-8deg)}}
+#microwaveModal{position:fixed;inset:0;z-index:90;background:#10253bd9;display:none;align-items:center;justify-content:center;padding:18px}
+#microwaveModal .panel{width:min(420px,100%);text-align:center}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;max-width:260px;margin:15px auto}
+.keypad button{padding:14px;border:0;border-radius:12px;background:#dff4ff;color:#17496b;font-weight:bold;font-size:1.2rem}
+#microwaveReveal{display:none;margin-top:14px;animation:revealPop .7s ease-out}
+@keyframes revealPop{from{transform:scale(.2) rotate(-15deg);opacity:0}to{transform:scale(1);opacity:1}}
+#microwaveReveal img{width:140px;height:140px;object-fit:contain}
 @media(max-width:600px){.episode{grid-template-columns:1fr}.episode img{max-width:260px}.nav{position:static}.panel{padding:15px}}
 </style>
 </head>
 <body data-bg="sky">
 <div id="crt"><div class="crt-dot"></div></div>
 <div id="titleScreen"><h1>THE BATTLE ISLAND</h1><p>17 contestants. One island. Endless chaos.</p><button class="btn" onclick="enterSite()">PLAY</button></div>
-<div id="ballLayer"></div>
+<div id="ballLayer"></div><div id="floodLayer"></div>
+<div id="microwaveModal"><div class="panel"><h2>🔢 Microwave Secret Lock</h2><p>Enter the 4-digit code.</p><h2 id="microwaveCode">----</h2><div class="keypad" id="microwaveKeys"></div><p id="microwaveMessage" class="small"></p><div id="microwaveReveal"><h2>Surprise!</h2><img src="microwave%20image.png" alt="Microwave standing inside the microwave"><p>Microwave was inside the microwave?!</p></div><button class="btn" onclick="closeMicrowave()">Close</button></div></div>
 <header>
   <div class="logo">TBI</div>
   <div class="socials">
@@ -42,7 +52,7 @@ footer{text-align:center;padding:25px;color:#315c76}.creator{font-size:.8rem;fon
   </div>
 </header>
 <nav class="nav">
-<button onclick="showPage('home')">Home</button><button onclick="showPage('characters')">Characters</button><button onclick="showPage('diamonds')">Diamond Collection</button><button onclick="showPage('episodes')">Episodes</button><button onclick="showPage('bts')">Behind the Scenes</button><button onclick="showPage('news')">News</button><button onclick="showPage('qa')">Q&amp;A</button><button onclick="showPage('fanart')">Fan Art</button><button onclick="showPage('secrets')">Secrets</button><button onclick="showPage('achievements')">Achievements</button><button onclick="showPage('settings')">Backgrounds</button>
+<button onclick="showPage('home')">Home</button><button onclick="showPage('characters')">Characters</button><button onclick="showPage('diamonds')">Diamond Collection</button><button onclick="showPage('episodes')">Episodes</button><button onclick="showPage('bts')">Behind the Scenes</button><button onclick="showPage('news')">News</button><button onclick="showPage('qa')">Q&amp;A</button><button onclick="showPage('fanart')">Fan Art</button><button onclick="showPage('secrets')">Secrets</button><button onclick="showPage('achievements')">Achievements</button><button onclick="showPage('settings')">Backgrounds</button><button onclick="showPage('assets')">Asset Library</button>
 </nav>
 <main>
 <section id="home" class="page">
@@ -50,7 +60,7 @@ footer{text-align:center;padding:25px;color:#315c76}.creator{font-size:.8rem;fon
 <div class="panel"><h2>Latest TBI updates</h2><p>Episode 1 Redone is in production! Episode 2 is coming soon.</p><button class="btn" onclick="showPage('news')">Read TBI News</button></div>
 </section>
 <section id="characters" class="page hidden"><div class="panel"><h1>Meet the contestants</h1><p>Click a character to learn a little about them.</p><div id="characterGrid" class="grid"></div></div></section>
-<section id="diamonds" class="page hidden"><div class="panel"><h1>💎 The Diamond Collection</h1><p>Click a character's diamond. Some have surprises…</p><div id="diamondGrid" class="diamond-grid"></div><p class="small">Hint: Keep clicking Ball's diamond. You might cause a little chaos.</p></div></section>
+<section id="diamonds" class="page hidden"><div class="panel"><h1>💎 The Diamond Collection</h1><p>Click a character's diamond. Some have surprises…</p><div id="diamondGrid" class="diamond-grid"></div><p class="small">Secrets: tap Cup repeatedly, or click Microwave six times…</p></div></section>
 <section id="episodes" class="page hidden"><div class="panel"><h1>🎬 Episodes</h1><div class="episode"><div><img src="https://img.youtube.com/vi/uw_RaXYgAK0/hqdefault.jpg" alt="Episode 1 thumbnail"></div><div><h2>The Battle Island – Episode 1</h2><span class="tag">Available</span><p>Watch the first TBI episode.</p><button class="btn" onclick="toggleEpisode()">Watch episode</button><div id="episodePlayer" class="hidden"><iframe src="https://www.youtube.com/embed/uw_RaXYgAK0" title="The Battle Island Episode 1" allowfullscreen></iframe></div></div></div>
 <div class="episode"><div><img src="" alt="Episode 1 Redone thumbnail coming soon"></div><div><h2>The Battle Island – Episode 1 Redone</h2><span class="tag work">In production</span><p>A redone version is being worked on!</p></div></div>
 <div class="episode"><div><img src="" alt="Episode 2 thumbnail coming soon"></div><div><h2>The Battle Island – Episode 2</h2><span class="tag soon">Coming soon</span><p>Stay tuned for the next episode.</p></div></div></div></section>
@@ -61,6 +71,7 @@ footer{text-align:center;padding:25px;color:#315c76}.creator{font-size:.8rem;fon
 <section id="news" class="page hidden"><div class="panel"><h1>📰 TBI News</h1><article><span class="creator">OFFICIAL TBI CREATOR</span><h2>Episode 1 Redone is in production!</h2><p>Work is underway on the redone first episode.</p></article><hr><article><span class="creator">OFFICIAL TBI CREATOR</span><h2>Welcome to the TBI website!</h2><p>Explore the contestants, diamonds, episodes, and secrets.</p></article><p class="small">New announcements can be added to this page when the website is updated.</p></div></section>
 <section id="qa" class="page hidden"><div class="panel"><h1>❓ TBI Q&amp;A</h1><p>Ask questions about TBI and see the creator's replies.</p><div class="notice">Shared comments and GitHub-account sign-in need to be connected through Giscus/GitHub Discussions. The comment box will be enabled after the repository's Discussions category and Giscus IDs are configured.</div><p><a href="https://github.com/M0chaC0ff33/TBI-Website/discussions" target="_blank" rel="noopener">Visit TBI GitHub Discussions</a></p><p class="small">Once configured, visitors can sign in with GitHub to ask questions and the creator can reply.</p></div></section>
 <section id="fanart" class="page hidden"><div class="panel"><h1>🖼️ Fan Art Gallery</h1><p>Choose an image to preview it in this browser.</p><input type="file" id="fanFile" accept="image/*"><div id="fanPreview" class="grid"></div><p class="small">Local previews are only visible on this device. To share fan art with everyone, it must be uploaded to the website repository or a connected image service.</p></div></section>
+<section id="assets" class="page hidden"><div class="panel"><h1>📦 TBI Asset Library</h1><p>Download character PNGs to use in your creative projects!</p><div class="notice"><b>Usage rules:</b> You may use these assets for fan art, animations, videos, edits, recolors, remixes, and other creative projects. Please credit The Battle Island (TBI) and don't claim the original characters or artwork as your own. No NSFW use.</div><div id="assetGrid" class="grid"></div></div></section>
 <section id="secrets" class="page hidden"><div class="panel"><h1>🔐 Secrets</h1><p>Find five hidden letters around the website. Put them together to discover the secret word.</p><p>Enter the secret word:</p><div class="row"><input id="secretInput" maxlength="12" placeholder="Secret word"><button class="btn" onclick="checkSecret()">Unlock</button></div><p id="secretResult" class="small"></p><p class="small">Some secrets may appear when exploring different sections.</p></div></section>
 <section id="achievements" class="page hidden"><div class="panel"><h1>🏆 Achievements</h1><p id="achievementCount">0 achievements unlocked</p><div id="achievementList" class="grid"></div></div></section>
 <section id="settings" class="page hidden"><div class="panel"><h1>🎨 Background Customizer</h1><p>Choose a background. Your choice is saved in this browser.</p><div class="row"><button class="btn" onclick="setBg('sky')">Blue Sky</button><button class="btn" onclick="setBg('island')">Tropical Island</button><button class="btn" onclick="setBg('space')">Outer Space</button><button class="btn" onclick="setBg('sunset')">Sunset</button><button class="btn" onclick="setBg('night')">Night Sky</button><button class="btn" onclick="setBg('jungle')">Jungle</button></div><h2 style="margin-top:22px">Upload your own background</h2><input id="bgUpload" type="file" accept="image/*"><p class="small">Your uploaded background is only for you on this browser. It is not uploaded to the public website.</p><button class="btn" onclick="clearCustomBg()">Remove uploaded background</button></div></section>
@@ -93,6 +104,8 @@ function renderCharacters(){
  characters.forEach((c,i)=>{
   const card=document.createElement("div");card.className="character";
   card.innerHTML=`<img src="${imagePath(c.file)}" alt="${c.name}" onerror="this.style.opacity='.2';this.alt='Image not found: ${c.file}'"><h3>${c.name}</h3><p class="small">${c.personality||"TBI contestant"}</p>${c.likes?`<p class="small">Likes: ${c.likes}<br>Dislikes: ${c.dislikes}</p>`:""}`;
+  const profileImg=card.querySelector("img");
+  if(c.name==="Door"){profileImg.style.cursor="pointer";profileImg.title="Tap Door to knock";profileImg.addEventListener("click",playDoorKnock)}
   grid.appendChild(card);
   const d=document.createElement("button");d.className="diamond-card";d.dataset.index=i;
   const opposite=colors[i];d.innerHTML=`<div class="gem" style="background:${opposite}"><span>✦</span></div><img class="char-icon" src="${imagePath(c.file)}" alt=""><strong>${c.name}</strong>`;
@@ -100,10 +113,12 @@ function renderCharacters(){
  });
 }
 let ballClicks=0,physicsOn=false,physicsItems=[];
+let cupClicks=0,microwaveClicks=0,floodActive=false;
 function diamondClick(i,el){
  const c=characters[i];
  if(i===3&&!physicsOn){ballClicks++;if(ballClicks>=5+Math.floor(Math.random()*6)){startBallPhysics();return}}
- if(i===0){toast("Cup is thinking about outer space. 🌌");unlock("space");}
+ if(i===0){if(!floodActive){cupClicks++;el.animate([{transform:"rotate(0)"},{transform:"rotate(-9deg)"},{transform:"rotate(8deg)"},{transform:"rotate(0)"}],{duration:430});if(cupClicks>=6){startCupFlood();return;}toast("Cup is wobbling… ("+cupClicks+"/6)");}else toast("The island is still flooded! 🌊");}
+ else if(i===5){microwaveClicks++;el.animate([{transform:"scale(1)"},{transform:"scale(1.15)"},{transform:"scale(1)"}],{duration:350});if(microwaveClicks>=6){microwaveClicks=0;openMicrowave();}else toast("Microwave clicks: "+microwaveClicks+"/6");}
  else if(i===3){toast("Ball: boing!");}
  else {el.animate([{transform:"scale(1)"},{transform:"scale(1.18) rotate(8deg)"},{transform:"scale(1)"}],{duration:450});toast(c.name+"'s diamond sparkles! ✨")}
 }
@@ -118,6 +133,7 @@ function startBallPhysics(){
   if(x<0||x+w>innerWidth){vx*=-.88;x=Math.max(0,Math.min(innerWidth-w,x))}
   if(y+h>innerHeight){y=innerHeight-h;vy*=-.83;if(Math.abs(vy)<2.2)vy=-7}
   el.style.transform=`translate(${x}px,${y}px) rotate(${rot}deg)`;
+  // Ball knocks nearby diamond buttons around. Collision is intentionally playful and visual.
   document.querySelectorAll(".diamond-card").forEach((d,idx)=>{
    const r=d.getBoundingClientRect();if(r.width&&x<r.right&&x+w>r.left&&y<r.bottom&&y+h>r.top){
     d.animate([{transform:"translate(0,0) rotate(0)"},{transform:`translate(${(Math.random()-.5)*70}px,${-20-Math.random()*30}px) rotate(${(Math.random()-.5)*35}deg)`},{transform:"translate(0,0) rotate(0)"}],{duration:650});
@@ -128,18 +144,33 @@ function startBallPhysics(){
  requestAnimationFrame(tick);
 }
 function showPage(id){
+ if(id==="home"&&floodActive){stopCupFlood();}
  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
  const page=document.getElementById(id);if(page)page.classList.remove("hidden");
  window.scrollTo({top:0,behavior:"smooth"});
  const letters={characters:"M",episodes:"O",bts:"C",news:"H",fanart:"A"};
  if(letters[id]){sessionStorage.setItem("letter_"+id,letters[id]);}
  if(id==="achievements")renderAchievements();
+ if(id==="assets")renderAssets();
 }
+
+function startCupFlood(){
+ floodActive=true;cupClicks=0;const layer=document.getElementById("floodLayer");layer.style.display="block";layer.innerHTML="";
+ characters.forEach((c,i)=>{const img=document.createElement("img");img.className="floatie";img.src=imagePath(c.file);img.alt=c.name;img.style.left=(3+(i*19)%88)+"%";img.style.top=(48+(i*13)%42)+"%";img.style.setProperty("--dx",(18+(i%5)*12)+"px");img.style.setProperty("--dur",(3.2+(i%5)*.7)+"s");img.style.animationDelay=(-i*.22)+"s";layer.appendChild(img)});
+ toast("CUP SPILLED THE WATER!! THE DIAMONDS ARE FLOODED! 🌊");
+}
+function stopCupFlood(){floodActive=false;cupClicks=0;const layer=document.getElementById("floodLayer");layer.style.display="none";layer.innerHTML="";toast("The water drained. The Diamond Collection is fixed!");}
+function openMicrowave(){document.getElementById("microwaveModal").style.display="flex";document.getElementById("microwaveCode").textContent="----";document.getElementById("microwaveMessage").textContent="";document.getElementById("microwaveReveal").style.display="none";window.mwEntry="";const keys=document.getElementById("microwaveKeys");keys.innerHTML="";[1,2,3,4,5,6,7,8,9,"⌫",0,"↵"].forEach(n=>{const b=document.createElement("button");b.textContent=n;b.addEventListener("click",()=>{if(n==="⌫")window.mwEntry=window.mwEntry.slice(0,-1);else if(n==="↵"){checkMicrowaveCode();return}else if(window.mwEntry.length<4)window.mwEntry+=String(n);document.getElementById("microwaveCode").textContent=window.mwEntry.padEnd(4,"-")});keys.appendChild(b)})}
+function checkMicrowaveCode(){const msg=document.getElementById("microwaveMessage");if(window.mwEntry==="4321"){msg.textContent="ACCESS GRANTED!";document.getElementById("microwaveReveal").style.display="block";unlock("microwave");}else{msg.textContent="Wrong code! Try again.";window.mwEntry="";document.getElementById("microwaveCode").textContent="----"}}
+function closeMicrowave(){document.getElementById("microwaveModal").style.display="none"}
+function playDoorKnock(){try{const Ctx=window.AudioContext||window.webkitAudioContext;const ctx=new Ctx();[0,.22,.46].forEach((t,i)=>{const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type="sine";osc.frequency.value=105-i*8;gain.gain.setValueAtTime(.0001,ctx.currentTime+t);gain.gain.exponentialRampToValueAtTime(.22,ctx.currentTime+t+.015);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+t+.13);osc.connect(gain);gain.connect(ctx.destination);osc.start(ctx.currentTime+t);osc.stop(ctx.currentTime+t+.14)});setTimeout(()=>ctx.close(),1000)}catch(e){toast("Knock knock!")}}
+function renderAssets(){const grid=document.getElementById("assetGrid");if(grid.dataset.ready)return;grid.dataset.ready="yes";characters.forEach(c=>{const card=document.createElement("div");card.className="character";const img=document.createElement("img");img.src=imagePath(c.file);img.alt=c.name;const h=document.createElement("h3");h.textContent=c.name;const a=document.createElement("a");a.className="btn";a.href=imagePath(c.file);a.download=c.file;a.textContent="Download PNG";card.append(img,h,a);grid.appendChild(card)})}
+
 function toggleEpisode(){document.getElementById("episodePlayer").classList.toggle("hidden")}
 function toast(msg){const t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2600)}
 function getAchievements(){try{return JSON.parse(localStorage.getItem("tbiAchievements")||"{}")}catch(e){return{}}}
 function unlock(id){const a=getAchievements();if(!a[id]){a[id]=new Date().toLocaleDateString();localStorage.setItem("tbiAchievements",JSON.stringify(a));toast("Achievement unlocked! 🏆");}}
-const achievementNames={space:"Space Dreamer",mocha:"The Secret Word",explorer:"Island Explorer"};
+const achievementNames={space:"Space Dreamer",mocha:"The Secret Word",explorer:"Island Explorer",microwave:"Microwave's Little Secret"};
 function renderAchievements(){const a=getAchievements();document.getElementById("achievementCount").textContent=Object.keys(a).length+" achievements unlocked";const list=document.getElementById("achievementList");list.innerHTML="";Object.entries(a).forEach(([id,date])=>{const d=document.createElement("div");d.className="character";d.innerHTML=`<h3>🏆 ${achievementNames[id]||id}</h3><span class="tag">Rare</span><p class="small">Unlocked: ${date}</p>`;list.appendChild(d)});if(!Object.keys(a).length)list.innerHTML="<p>No achievements yet. Start exploring!</p>"}
 function checkSecret(){const v=document.getElementById("secretInput").value.trim().toUpperCase();if(v==="MOCHA"){document.getElementById("secretResult").textContent="You found the secret! ☕";unlock("mocha")}else document.getElementById("secretResult").textContent="Not quite. Keep exploring!";}
 function setBg(bg){document.body.dataset.bg=bg;localStorage.setItem("tbiBg",bg);document.body.style.backgroundImage="";}
